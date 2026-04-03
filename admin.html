@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Адмін-панель — ТехноМаркет</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-page">
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">КАНЦ<span>СВІТ</span></a>
+    <div class="nav-links">
+      <a href="index.html">Головна</a>
+      <a href="catalog.html">Каталог</a>
+      <span id="nav-user"></span>
+      <a href="admin.html" class="active">Адмін</a>
+      <a href="#" id="nav-logout">Вийти</a>
+    </div>
+  </nav>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-logo">⚙️ Панель адміна</div>
+      <nav class="admin-nav">
+        <button class="adm-tab active" onclick="showSection('products')">📦 Товари</button>
+        <button class="adm-tab" onclick="showSection('categories')">📂 Категорії</button>
+        <button class="adm-tab" onclick="showSection('users')">👥 Користувачі</button>
+        <button class="adm-tab" onclick="showSection('stats')">📊 Статистика</button>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+
+      <!-- PRODUCTS SECTION -->
+      <section id="sec-products" class="admin-section active">
+        <div class="sec-header">
+          <h2>Управління товарами</h2>
+          <button class="btn-primary" onclick="openProductForm()">+ Додати товар</button>
+        </div>
+        <div class="adm-search-row">
+          <input type="text" id="adm-prod-search" placeholder="Пошук товарів..." oninput="renderAdminProducts()">
+          <select id="adm-prod-cat" onchange="renderAdminProducts()">
+            <option value="">Всі категорії</option>
+          </select>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="products-table">
+            <thead>
+              <tr><th>ID</th><th>Фото</th><th>Назва</th><th>Категорія</th><th>Виробник</th><th>Ціна</th><th>Статус</th><th>Дії</th></tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CATEGORIES SECTION -->
+      <section id="sec-categories" class="admin-section">
+        <div class="sec-header">
+          <h2>Управління категоріями</h2>
+          <button class="btn-primary" onclick="openCategoryForm()">+ Додати категорію</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>ID</th><th>Іконка</th><th>Назва</th><th>Slug</th><th>К-сть товарів</th><th>Дії</th></tr>
+            </thead>
+            <tbody id="categories-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- USERS SECTION -->
+      <section id="sec-users" class="admin-section">
+        <div class="sec-header">
+          <h2>Користувачі</h2>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>ID</th><th>Ім'я</th><th>Email</th><th>Телефон</th><th>Роль</th><th>Дата реєстрації</th><th>Дії</th></tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- STATS SECTION -->
+      <section id="sec-stats" class="admin-section">
+        <div class="sec-header">
+          <h2>Статистика</h2>
+        </div>
+        <div class="stats-grid" id="stats-grid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- PRODUCT FORM MODAL -->
+  <div class="modal-overlay hidden" id="prod-modal-overlay">
+    <div class="admin-modal">
+      <div class="modal-header">
+        <h3 id="prod-form-title">Додати товар</h3>
+        <button class="modal-close" onclick="closeProductForm()">✕</button>
+      </div>
+      <form id="product-form" onsubmit="saveProduct(event)">
+        <input type="hidden" id="pf-id">
+        <div class="form-row">
+          <div class="field-group">
+            <label>Назва товару *</label>
+            <input type="text" id="pf-name" required>
+            <span class="field-error" id="err-pf-name"></span>
+          </div>
+          <div class="field-group">
+            <label>Категорія *</label>
+            <select id="pf-cat" required></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-group">
+            <label>Виробник *</label>
+            <input type="text" id="pf-brand" required>
+          </div>
+          <div class="field-group">
+            <label>Ціна (грн) *</label>
+            <input type="number" id="pf-price" min="0" step="0.01" required>
+            <span class="field-error" id="err-pf-price"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-group">
+            <label>Стара ціна (грн)</label>
+            <input type="number" id="pf-oldprice" min="0" step="0.01">
+          </div>
+          <div class="field-group">
+            <label>Статус</label>
+            <select id="pf-status">
+              <option value="instock">В наявності</option>
+              <option value="outofstock">Немає в наявності</option>
+              <option value="preorder">Передзамовлення</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Опис *</label>
+          <textarea id="pf-desc" rows="3" required></textarea>
+        </div>
+        <div class="field-group">
+          <label>Emoji / Іконка товару</label>
+          <input type="text" id="pf-emoji" placeholder="📱" maxlength="4">
+        </div>
+        <div class="field-group">
+          <label>Характеристики (JSON)</label>
+          <textarea id="pf-specs" rows="4" placeholder='{"Екран":"6.1&quot;","RAM":"8 GB"}'></textarea>
+          <span class="field-error" id="err-pf-specs"></span>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-outline" onclick="closeProductForm()">Скасувати</button>
+          <button type="submit" class="btn-primary">Зберегти</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CATEGORY FORM MODAL -->
+  <div class="modal-overlay hidden" id="cat-modal-overlay">
+    <div class="admin-modal">
+      <div class="modal-header">
+        <h3 id="cat-form-title">Додати категорію</h3>
+        <button class="modal-close" onclick="closeCategoryForm()">✕</button>
+      </div>
+      <form id="category-form" onsubmit="saveCategory(event)">
+        <input type="hidden" id="cf-id">
+        <div class="field-group">
+          <label>Назва категорії *</label>
+          <input type="text" id="cf-name" required>
+        </div>
+        <div class="field-group">
+          <label>Slug (URL) *</label>
+          <input type="text" id="cf-slug" required placeholder="smartphones">
+        </div>
+        <div class="field-group">
+          <label>Emoji іконка</label>
+          <input type="text" id="cf-icon" placeholder="📱" maxlength="4">
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-outline" onclick="closeCategoryForm()">Скасувати</button>
+          <button type="submit" class="btn-primary">Зберегти</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-overlay hidden" id="confirm-overlay">
+    <div class="confirm-modal">
+      <p id="confirm-text">Ви впевнені?</p>
+      <div class="form-actions">
+        <button class="btn-outline" onclick="closeConfirm()">Скасувати</button>
+        <button class="btn-danger" id="confirm-ok-btn">Видалити</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

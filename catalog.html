@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог канцтоварів — КанцСвіт</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="catalog-page">
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">КАНЦ<span>СВІТ</span></a>
+    <div class="nav-links">
+      <a href="index.html">Головна</a>
+      <a href="catalog.html" class="active">Каталог</a>
+      <span id="nav-user"></span>
+      <a href="#" id="nav-admin" style="display:none">Адмін</a>
+      <a href="#" id="nav-logout">Вийти</a>
+    </div>
+  </nav>
+
+  <div class="catalog-layout">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3>Категорії</h3>
+        <ul class="cat-list" id="cat-list"></ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Виробник</h3>
+        <div id="brand-filters" class="filter-checks"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Ціна</h3>
+        <div class="price-range">
+          <input type="number" id="price-min" placeholder="Від" min="0">
+          <span>—</span>
+          <input type="number" id="price-max" placeholder="До" min="0">
+        </div>
+        <button class="btn-filter" onclick="applyFilters()">Застосувати</button>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Наявність</h3>
+        <label class="checkbox-label">
+          <input type="checkbox" id="filter-instock" onchange="applyFilters()">
+          <span>Тільки в наявності</span>
+        </label>
+      </div>
+
+      <button class="btn-reset" onclick="resetFilters()">Скинути фільтри</button>
+    </aside>
+
+    <main class="catalog-main">
+      <div class="catalog-header">
+        <div class="catalog-title-area">
+          <h1 id="catalog-title">Всі товари</h1>
+          <span class="result-count" id="result-count"></span>
+        </div>
+        <div class="catalog-controls">
+          <div class="search-box">
+            <input type="text" id="search-input" placeholder="Пошук товарів..." oninput="applyFilters()">
+            <span class="search-icon">🔍</span>
+          </div>
+          <select id="sort-select" onchange="applyFilters()">
+            <option value="default">Сортування</option>
+            <option value="price-asc">Ціна: зростання</option>
+            <option value="price-desc">Ціна: спадання</option>
+            <option value="name-asc">Назва А–Я</option>
+            <option value="name-desc">Назва Я–А</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+      <div class="empty-state hidden" id="empty-state">
+        <div class="empty-icon">🔍</div>
+        <p>Товарів не знайдено. Спробуйте змінити параметри пошуку.</p>
+        <button class="btn-outline" onclick="resetFilters()">Скинути фільтри</button>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay hidden" id="modal-overlay" onclick="closeModal(event)">
+    <div class="product-modal" id="product-modal">
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

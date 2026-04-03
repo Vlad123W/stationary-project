@@ -1,0 +1,57 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules
+npm-debug.log
+yarn-error.log
+
+# PHP
+vendor/
+.php_cs.cache
+
+# .NET
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+.vs/
+
+# Logs
+logs/
+*.log
+
+# Build outputs
+dist/
+build/
+
+# Database
+*.sql
+database/
+
+# Cache
+.cache/
+temp/
+tmp/
+
+# Misc
+.vscode-test/
+out/

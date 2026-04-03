@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Авторизація — КанцСвіт</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">КАНЦ<span>СВІТ</span></a>
+    <div class="nav-links">
+      <a href="index.html">Головна</a>
+      <a href="auth.html" class="active">Увійти</a>
+    </div>
+  </nav>
+
+  <div class="auth-container">
+    <div class="auth-visual">
+      <div class="auth-tagline">
+        <span class="big-letter">K</span>
+        <div>
+          <div class="auth-site-name">КАНЦ<span>СВІТ</span></div>
+          <div class="auth-sub">Каталог канцелярських товарів</div>
+        </div>
+      </div>
+      <div class="auth-floating-items">
+        <div class="af-item">✏️</div>
+        <div class="af-item">📒</div>
+        <div class="af-item">🎨</div>
+        <div class="af-item">📐</div>
+      </div>
+    </div>
+
+    <div class="auth-form-area">
+      <div class="tab-switcher">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Вхід</button>
+        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">Реєстрація</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+        <h2>Ласкаво просимо</h2>
+        <p class="form-subtitle">Введіть дані для входу в систему</p>
+
+        <div class="field-group">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="your@email.com" required>
+          <span class="field-error" id="err-login-email"></span>
+        </div>
+        <div class="field-group">
+          <label>Пароль</label>
+          <div class="pass-wrap">
+            <input type="password" id="login-pass" placeholder="Ваш пароль" required>
+            <button type="button" class="toggle-pass" onclick="togglePass('login-pass')">👁</button>
+          </div>
+          <span class="field-error" id="err-login-pass"></span>
+        </div>
+
+        <div class="form-msg" id="login-msg"></div>
+        <button type="submit" class="btn-primary full-width">Увійти</button>
+
+        <p class="form-hint">Немає акаунта? <a href="#" onclick="switchTab('register')">Зареєструватись</a></p>
+        <p class="form-hint admin-hint">Адмін: admin@kancsvit.ua / admin123</p>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+        <h2>Створити акаунт</h2>
+        <p class="form-subtitle">Зареєструйтесь для доступу до каталогу</p>
+
+        <div class="field-group">
+          <label>Ім'я та прізвище</label>
+          <input type="text" id="reg-name" placeholder="Іван Петренко" required>
+          <span class="field-error" id="err-reg-name"></span>
+        </div>
+        <div class="field-group">
+          <label>Email</label>
+          <input type="email" id="reg-email" placeholder="your@email.com" required>
+          <span class="field-error" id="err-reg-email"></span>
+        </div>
+        <div class="field-group">
+          <label>Телефон</label>
+          <input type="tel" id="reg-phone" placeholder="+380501234567">
+          <span class="field-error" id="err-reg-phone"></span>
+        </div>
+        <div class="field-group">
+          <label>Пароль</label>
+          <div class="pass-wrap">
+            <input type="password" id="reg-pass" placeholder="Мінімум 6 символів" required>
+            <button type="button" class="toggle-pass" onclick="togglePass('reg-pass')">👁</button>
+          </div>
+          <div class="pass-strength" id="pass-strength"></div>
+          <span class="field-error" id="err-reg-pass"></span>
+        </div>
+        <div class="field-group">
+          <label>Підтвердіть пароль</label>
+          <div class="pass-wrap">
+            <input type="password" id="reg-pass2" placeholder="Повторіть пароль" required>
+            <button type="button" class="toggle-pass" onclick="togglePass('reg-pass2')">👁</button>
+          </div>
+          <span class="field-error" id="err-reg-pass2"></span>
+        </div>
+
+        <div class="field-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="reg-agree" required>
+            <span>Я погоджуюсь з <a href="#">умовами використання</a></span>
+          </label>
+          <span class="field-error" id="err-reg-agree"></span>
+        </div>
+
+        <div class="form-msg" id="register-msg"></div>
+        <button type="submit" class="btn-primary full-width">Зареєструватись</button>
+
+        <p class="form-hint">Вже маєте акаунт? <a href="#" onclick="switchTab('login')">Увійти</a></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/validate.js"></script>
+  <script>
+    function switchTab(tab) {
+      document.getElementById('login-form').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('register-form').classList.toggle('hidden', tab !== 'register');
+      document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+      document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+    }
+    function togglePass(id) {
+      const el = document.getElementById(id);
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+    document.getElementById('reg-pass')?.addEventListener('input', function() {
+      const val = this.value;
+      const el = document.getElementById('pass-strength');
+      let score = 0;
+      if (val.length >= 6) score++;
+      if (val.length >= 10) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+      const labels = ['', 'Дуже слабкий', 'Слабкий', 'Середній', 'Сильний', 'Дуже сильний'];
+      const colors = ['', '#c0392b', '#e67e22', '#f1c40f', '#2d7a4a', '#1a5c38'];
+      el.innerHTML = val ? `<div class="ps-bar"><div class="ps-fill" style="width:${score*20}%;background:${colors[score]}"></div></div><span style="color:${colors[score]};font-size:12px">${labels[score]}</span>` : '';
+    });
+  </script>
+</body>
+</html>

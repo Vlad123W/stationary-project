@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КанцСвіт — Електронний каталог канцтоварів</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="home-page">
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">КАНЦ<span>СВІТ</span></a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Головна</a>
+      <a href="catalog.html" id="nav-catalog">Каталог</a>
+      <a href="auth.html" id="nav-auth">Увійти</a>
+      <span id="nav-user" style="display:none"></span>
+      <a href="#" id="nav-admin" style="display:none">Адмін</a>
+      <a href="#" id="nav-logout" style="display:none">Вийти</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-label">Каталог канцтоварів 2026</div>
+      <h1>Все для<br><span class="accent">творчості</span><br>й навчання</h1>
+      <p>Понад 300 товарів від провідних виробників канцелярії. Ручки, папір, папки, фарби — все в одному місці.</p>
+      <div class="hero-btns">
+        <a href="catalog.html" class="btn-primary" id="hero-catalog-btn">Переглянути каталог</a>
+        <a href="auth.html" class="btn-outline" id="hero-auth-btn">Реєстрація</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card c1">
+        <div class="card-icon">✏️</div>
+        <div>Письмове приладдя</div>
+        <div class="card-count">52 товари</div>
+      </div>
+      <div class="floating-card c2">
+        <div class="card-icon">📁</div>
+        <div>Папки та архіви</div>
+        <div class="card-count">38 товарів</div>
+      </div>
+      <div class="floating-card c3">
+        <div class="card-icon">🎨</div>
+        <div>Товари для творчості</div>
+        <div class="card-count">47 товарів</div>
+      </div>
+      <div class="floating-card c4">
+        <div class="card-icon">📒</div>
+        <div>Зошити та блокноти</div>
+        <div class="card-count">34 товари</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Slider -->
+  <section class="products-slider">
+    <div class="container">
+      <h2 class="section-title">Акційні товари</h2>
+      <div class="slider-container">
+        <button class="slider-btn prev" id="featured-prev">‹</button>
+        <div class="slider" id="featured-slider">
+          <div class="slider-track" id="featured-track">
+            <!-- Products will be loaded here -->
+          </div>
+        </div>
+        <button class="slider-btn next" id="featured-next">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recommendations Slider -->
+  <section class="products-slider recommendations">
+    <div class="container">
+      <h2 class="section-title">Рекомендації для вас</h2>
+      <div class="slider-container">
+        <button class="slider-btn prev" id="recommendations-prev">‹</button>
+        <div class="slider" id="recommendations-slider">
+          <div class="slider-track" id="recommendations-track">
+            <!-- Products will be loaded here -->
+          </div>
+        </div>
+        <button class="slider-btn next" id="recommendations-next">›</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title">Чому обирають нас</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feat-icon">🚀</div>
+          <h3>Швидка доставка</h3>
+          <p>Доставляємо канцтовари по всій Україні протягом 1–3 робочих днів.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">🏆</div>
+          <h3>Оригінальна продукція</h3>
+          <p>Всі товари сертифіковані та постачаються від офіційних дистриб'юторів.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">💳</div>
+          <h3>Зручна оплата</h3>
+          <p>Картка, готівка, безготівковий розрахунок — обирайте зручний спосіб.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">📦</div>
+          <h3>Оптові замовлення</h3>
+          <p>Спеціальні умови для шкіл, офісів та підприємств при оптових замовленнях.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="categories-preview">
+    <div class="container">
+      <h2 class="section-title">Категорії товарів</h2>
+      <div class="cat-grid">
+        <a href="catalog.html?cat=pens" class="cat-card">
+          <span class="cat-emoji">✏️</span>
+          <span>Письмове приладдя</span>
+        </a>
+        <a href="catalog.html?cat=paper" class="cat-card">
+          <span class="cat-emoji">📄</span>
+          <span>Папір та зошити</span>
+        </a>
+        <a href="catalog.html?cat=folders" class="cat-card">
+          <span class="cat-emoji">📁</span>
+          <span>Папки та архіви</span>
+        </a>
+        <a href="catalog.html?cat=art" class="cat-card">
+          <span class="cat-emoji">🎨</span>
+          <span>Товари для творчості</span>
+        </a>
+        <a href="catalog.html?cat=office" class="cat-card">
+          <span class="cat-emoji">📎</span>
+          <span>Офісне приладдя</span>
+        </a>
+        <a href="catalog.html?cat=bags" class="cat-card">
+          <span class="cat-emoji">🎒</span>
+          <span>Рюкзаки та сумки</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <div class="logo">КАНЦ<span>СВІТ</span></div>
+          <p style="color:#9c8e7c;margin-top:8px;font-size:13px;">Ваш надійний магазин канцтоварів</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Головна</a>
+          <a href="catalog.html">Каталог</a>
+          <a href="auth.html">Реєстрація</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 КанцСвіт. Всі права захищені.</div>
+    </div>
+  </footer>
+
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/slider.js"></script>
+</body>
+</html>
